@@ -185,7 +185,7 @@ export default function Product() {
                 <List.Item>{t("Shows the data was current, not an old version", "Показує, що база була актуальною, а не старою версією")}</List.Item>
                 <List.Item>{t("An outside auditor can verify the confirmation", "Перевірити підтвердження може сторонній аудитор")}</List.Item>
               </List>
-              <Button variant="light" color="orange" onClick={() => navigate("/technology")}>{t("See the demo", "Подивитись демо")}</Button>
+              <Button variant="light" color="orange" onClick={() => navigate("/verifiable-search")}>{t("See the demo", "Подивитись демо")}</Button>
             </Stack>
           </Card>
         </SimpleGrid>
@@ -261,8 +261,8 @@ export default function Product() {
       </Card>
 
       <Text fz="xs" c="dimmed" mt={48} pt="md" sx={(th) => ({ borderTop: `1px solid ${th.colorScheme === "dark" ? th.colors.dark[4] : th.colors.gray[3]}` })}>
-        {t("AnchorProof is a learning prototype. In this version the public registry is simulated; before real use it is connected to a real network. Prices are indicative.",
-           "AnchorProof — навчальний прототип. У цій версії публічний реєстр імітується; перед реальним використанням його підключають до справжньої мережі. Ціни орієнтовні.")}
+        {t("This is a demonstration version of the service. The public registry is simulated in it and is connected to a real network before commercial use. Prices are indicative.",
+           "Це демонстраційна версія сервісу. Публічний реєстр у ній імітується і підключається до справжньої мережі перед комерційним використанням. Ціни орієнтовні.")}
       </Text>
     </AccountShell>
   )

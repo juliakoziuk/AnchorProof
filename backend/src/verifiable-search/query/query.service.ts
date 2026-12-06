@@ -80,7 +80,9 @@ export class QueryService implements OnModuleInit {
 
   search(dto: VerifiableSearchDto): SearchResponse {
     const attack = dto.attack;
-    if (attack && process.env.NODE_ENV === 'production') {
+    // Attacks only alter the response for this one caller, never the shared index, so a demo
+    // deployment may switch them on explicitly with ALLOW_ATTACK_DEMO=true.
+    if (attack && process.env.NODE_ENV === 'production' && process.env.ALLOW_ATTACK_DEMO !== 'true') {
       throw new BadRequestException(msg('Attack simulation is available only in the test environment', 'Симуляція атак доступна лише в тестовому середовищі'));
     }
     const snap = attack === 'rollback' && this.previous ? this.previous : this.current;

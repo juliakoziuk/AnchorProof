@@ -297,12 +297,12 @@ export function verify(b: Bundle, q: Pt, k: number): { steps: Step[]; accepted: 
   const croot = new Map(b.centroids.map((c) => [c.id, c]))
   if (b.variant === "V0") {
     const bad = b.centroids.filter((c) => !verifyInclusion(cLeaf(c), c.id, c.sib!, b.root))
-    add(tr("Centroids are authenticated", "Центроїди автентифіковані"), bad.length ? "fail" : "ok", bad.length ? tr(`cluster ${bad[0].id}: the inclusion proof is wrong`, `кластер ${bad[0].id}: доказ включення хибний`) : tr(`${b.centroids.length} inclusion proofs`, `${b.centroids.length} доказів включення`))
+    add(tr("Centroids are authenticated", "Центроїди автентифіковані"), bad.length ? "fail" : "ok", bad.length ? tr(`cluster ${bad[0].id}: the inclusion proof is wrong`, `кластер ${bad[0].id}: доказ включення хибний`) : tr(`${b.centroids.length} inclusion proofs`, `доказів включення: ${b.centroids.length}`))
     const exp = new Set([...b.centroids].sort((x, y) => x.dist! - y.dist!).slice(0, b.nprobe).map((c) => c.id))
     const okSel = b.probed.every((id) => exp.has(id))
     add(tr("The cluster choice is honest", "Вибір кластерів чесний"), okSel ? "trust" : "fail", okSel ? tr("by distances the server itself sent", "за відстанями, які надіслав сам сервер") : tr("a cluster outside the top-nprobe", "кластер поза top-nprobe"))
     const badR = b.resProofs!.find((r) => { const c = croot.get(r.cid); return !c || !verifyInclusion(leafOf(r), r.index, r.sib, c.root) })
-    add(tr("The results are in the index", "Результати є в індексі"), badR ? "fail" : "ok", badR ? tr(`${badR.id}: the hash does not lead to the cluster root`, `${badR.id}: хеш не сходиться до кореня кластера`) : tr(`${b.resProofs!.length} inclusion proofs`, `${b.resProofs!.length} доказів включення`))
+    add(tr("The results are in the index", "Результати є в індексі"), badR ? "fail" : "ok", badR ? tr(`${badR.id}: the hash does not lead to the cluster root`, `${badR.id}: хеш не сходиться до кореня кластера`) : tr(`${b.resProofs!.length} inclusion proofs`, `доказів включення: ${b.resProofs!.length}`))
     add(tr("Nothing was hidden", "Нічого не приховано"), "skip", tr("the client sees only k results", "клієнт бачить лише k результатів"))
     add(tr("Top-k recomputed by the client", "Top-k перераховано клієнтом"), "skip", tr("not checked", "не перевіряється"))
   } else {
@@ -324,7 +324,7 @@ export function verify(b: Bundle, q: Pt, k: number): { steps: Step[]; accepted: 
         acc.leaves.forEach((l) => revealed.set(l.id, { ...l, cid: bl.cid }))
         nRev += acc.leaves.length
         if (!compl && acc.err) compl = tr(`cluster ${bl.cid}: ${acc.err}`, `кластер ${bl.cid}: ${acc.err}`)
-        if (!compl && h !== c.ballRoot) compl = tr(`cluster ${bl.cid}: the ball-tree root ≠ the committed one`, `кластер ${bl.cid}: корінь ball-tree ≠ закомічений`)
+        if (!compl && h !== c.ballRoot) compl = tr(`cluster ${bl.cid}: the ball-tree root ≠ the committed one`, `кластер ${bl.cid}: корінь дерева куль ≠ закомічений`)
       }
       extra = tr(`${nRev} leaves, ${cuts} balls cut off beyond r_k = ${rk.toFixed(3)}`, `${nRev} листків, ${cuts} куль відсічено за межею r_k = ${rk.toFixed(3)}`)
     } else {

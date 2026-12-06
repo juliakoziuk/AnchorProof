@@ -23,14 +23,14 @@ const methodOptions = (): { value: Method; label: string }[] => [
   { value: "V0", label: tr("Inclusion only", "Лише включення") },
   { value: "A", label: tr("A · full disclosure", "A · повне розкриття") },
   { value: "B", label: tr("B · ring", "B · кільце") },
-  { value: "C", label: "C · ball-tree" },
+  { value: "C", label: tr("C · ball-tree", "C · дерево куль") },
 ]
 const attackOptions = (): { value: Attack; label: string }[] => [
   { value: "none", label: tr("Honest", "Чесний") },
   { value: "hide", label: tr("Hide the best", "Приховати найкращий") },
   { value: "centroid", label: tr("Swap clusters", "Підмінити кластери") },
   { value: "tamper", label: tr("Forge a vector", "Підробити вектор") },
-  { value: "rollback", label: tr("Rollback to v1", "Rollback на v1") },
+  { value: "rollback", label: tr("Rollback to v1", "Відкат на v1") },
 ]
 const attackText = (): Record<Exclude<Attack, "none">, string> => ({
   hide: tr("hid the best document", "приховав найкращий документ"),
@@ -141,7 +141,7 @@ export default function Playground({ onParams, onSendReceipt }: Props) {
     ? { color: "yellow", title: t("Accepted. The attack was not detected", "Прийнято. Атаку не виявлено"), text: t(`The server ${attackText()[attack as Exclude<Attack, "none">]}, and the client accepted the answer as correct.`, `Сервер ${attackText()[attack as Exclude<Attack, "none">]}, а клієнт прийняв відповідь як коректну.`) }
     : result.accepted
       ? { color: "green", title: t("Accepted", "Прийнято"), text: t("The server is honest, all checks passed.", "Сервер чесний, усі перевірки пройдено.") }
-      : { color: "red", title: t("Rejected", "Відхилено"), text: `${attacked ? t(`The server ${attackText()[attack as Exclude<Attack, "none">]}. `, `Сервер ${attackText()[attack as Exclude<Attack, "none">]}. `) : ""}${firstFail?.detail}.` }
+      : { color: "red", title: t("Rejected", "Відхилено"), text: `${attacked ? t(`The server ${attackText()[attack as Exclude<Attack, "none">]}. `, `Сервер ${attackText()[attack as Exclude<Attack, "none">]}. `) : ""}${(firstFail?.detail ?? "").replace(/^./, (c) => c.toUpperCase())}.` }
 
   const { ids: revIds, bounds } = revealedIds(bundle)
   const resIds = new Set(bundle.results.map((r) => r.id))

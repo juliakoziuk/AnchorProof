@@ -74,8 +74,8 @@ test("AnchorProof: повний прохід по продукту", async ({ pa
     await expect(alertWith(page, "Атаку не виявлено")).toBeVisible()
     await shot(page, "Та сама атака проти старого верифікатора", "Лише докази включення атаку пропускають.")
 
-    await page.locator("#playground").getByText("C · ball-tree", { exact: true }).click()
-    await page.locator("#playground").getByText("Rollback на v1", { exact: true }).click()
+    await page.locator("#playground").getByText("C · дерево куль", { exact: true }).click()
+    await page.locator("#playground").getByText("Відкат на v1", { exact: true }).click()
     await expect(alertWith(page, "Відхилено")).toBeVisible()
     await shot(page, "Метод C проти rollback", "Відхилено: версія індексу застаріла.")
 
@@ -134,7 +134,7 @@ test("AnchorProof: повний прохід по продукту", async ({ pa
     await page.getByRole("button", { name: "Закрити зараз (тест)" }).click()
     await expect(page.getByText(/^Епоха \d+/).first()).toBeVisible()
     await page.getByRole("button", { name: "Перевірити" }).first().click()
-    await expect(page.getByText(/Корінь збігається з анкором версії/).first()).toBeVisible()
+    await expect(page.getByText(/Партію зафіксовано в реєстрі/).first()).toBeVisible()
     await shot(page, "Документи заанкорено і перевірено", "Доказ Меркла і корінь епохи перевірено в браузері.")
   })
 
@@ -191,9 +191,10 @@ test("AnchorProof: повний прохід по продукту", async ({ pa
     await expect(alertWith(page, "Відповідь підтверджено")).toBeVisible()
     await shot(page, "Справжній бекенд: чесна відповідь", "Вектор запиту браузер рахує сам.")
     for (const [label, title] of [
-      ["Приховати найкращий", "Справжній бекенд: приховування"],
-      ["Підмінити кластери", "Справжній бекенд: підміна кластерів"],
-      ["Rollback на стару версію", "Справжній бекенд: rollback"],
+      ["Сервер приховав найкращий результат", "Справжній бекенд: приховування"],
+      ["Сервер переглянув не ті розділи", "Справжній бекенд: підміна кластерів"],
+      ["Сервер змінив дані результату", "Справжній бекенд: підробка вектора"],
+      ["Сервер показав стару версію бази", "Справжній бекенд: rollback"],
     ]) {
       await page.getByText(label, { exact: true }).click()
       await page.getByRole("button", { name: "Виконати запит і перевірити" }).click()

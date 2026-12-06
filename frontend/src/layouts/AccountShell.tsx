@@ -95,6 +95,7 @@ export default function AccountShell({ children }: { children: React.ReactNode }
               </NavLink>
               <Group spacing={2} noWrap sx={{ overflowX: "auto" }}>
                 <NavLink to="/product" className={classes.link}>{t("Product", "Продукт")}</NavLink>
+                <NavLink to="/verifiable-search" className={classes.link}>{t("Search demo", "Демо пошуку")}</NavLink>
                 <NavLink to="/pricing" className={classes.link}>{t("Pricing", "Тарифи")}</NavLink>
                 <NavLink to="/account" className={classes.link}>{t("Account", "Кабінет")}</NavLink>
                 <NavLink to="/verify" className={classes.link}>{t("Verify", "Перевірити")}</NavLink>

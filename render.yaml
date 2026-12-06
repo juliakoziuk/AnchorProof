@@ -22,6 +22,10 @@ services:
         generateValue: true
       - key: REFRESH_TOKEN_SECRET
         generateValue: true
+      # Lets the /verifiable-search demo simulate a cheating server in production
+      # (the attacks change only the caller's own response, never the shared index)
+      - key: ALLOW_ATTACK_DEMO
+        value: "true"
       # No STRIPE_* variables: payments stay off, everyone is on the Free plan.
       # On-chain anchoring (ANCHOR_PRIVATE_KEY, ANCHOR_CHAIN_ID, ANCHOR_CONTRACT_DOCUMENTS)
       # is optional and is added by hand in the Render dashboard, never in this file.

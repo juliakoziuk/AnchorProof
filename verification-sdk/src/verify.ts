@@ -102,7 +102,7 @@ export async function verifySearchResult(
   const rk = bundle.resultIds.length >= bundle.k
     ? Math.max(...bundle.resultIds.map((id) => euclideanDistance(q, revealed.get(id)!.vector)))
     : Infinity;
-  pass('results', LABEL_RES, L(`${bundle.resultIds.length} results, r_k = ${Number.isFinite(rk) ? rk.toFixed(4) : '∞'}`, `${bundle.resultIds.length} результатів, r_k = ${Number.isFinite(rk) ? rk.toFixed(4) : '∞'}`));
+  pass('results', LABEL_RES, L(`${bundle.resultIds.length} results, r_k = ${Number.isFinite(rk) ? rk.toFixed(4) : '∞'}`, `результатів: ${bundle.resultIds.length}, r_k = ${Number.isFinite(rk) ? rk.toFixed(4) : '∞'}`));
 
   // 7. Ring range proof per probed cluster (incompleteness, tampering).
   const LABEL_COMP = L('Nothing was hidden', 'Нічого не приховано');
