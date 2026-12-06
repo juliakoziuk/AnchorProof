@@ -73,18 +73,38 @@ function draw(canvas: HTMLCanvasElement, b: Bundle, q: Pt, pal: Palette) {
     ctx.beginPath(); ctx.arc(P(q.x), P(q.y), P(rk), 0, Math.PI * 2); ctx.stroke()
     ctx.restore()
   }
+  // Zone of every cluster: solid and tinted for the clusters chosen for the search, faint dotted for the rest.
+  idx.clusters.forEach((cl) => {
+    const rad = Math.max(...cl.members.map((m) => dist(cl.c, m)), 0.02) + 0.015
+    const on = probed.has(cl.id)
+    ctx.save()
+    ctx.beginPath(); ctx.arc(P(cl.c.x), P(cl.c.y), P(rad), 0, Math.PI * 2)
+    if (on) { ctx.globalAlpha = 0.13; ctx.fillStyle = CLUSTER_COLORS[cl.id]; ctx.fill(); ctx.globalAlpha = 0.95; ctx.lineWidth = 2.4; ctx.strokeStyle = CLUSTER_COLORS[cl.id]; ctx.stroke() }
+    else { ctx.globalAlpha = 0.3; ctx.lineWidth = 1; ctx.setLineDash([2, 5]); ctx.strokeStyle = MUTED; ctx.stroke() }
+    ctx.restore()
+  })
   const { ids: rev } = revealedIds(b)
   idx.clusters.forEach((cl) => cl.members.forEach((m) => {
     ctx.beginPath(); ctx.arc(P(m.x), P(m.y), probed.has(cl.id) ? 3.6 : 2.8, 0, Math.PI * 2)
     ctx.fillStyle = CLUSTER_COLORS[cl.id]; ctx.globalAlpha = probed.has(cl.id) ? 0.95 : 0.35; ctx.fill(); ctx.globalAlpha = 1
     if (rev.has(m.id) && (b.variant === "B" || b.variant === "C")) { ctx.strokeStyle = ACCENT; ctx.lineWidth = 1; ctx.stroke() }
   }))
+  // The query is connected to the centres of the chosen clusters: they are the nearest ones to it.
+  ctx.save(); ctx.setLineDash([3, 4]); ctx.lineWidth = 1.4; ctx.globalAlpha = 0.7; ctx.strokeStyle = ACCENT
+  b.probed.forEach((id) => { const c = idx.clusters[id].c; ctx.beginPath(); ctx.moveTo(P(q.x), P(q.y)); ctx.lineTo(P(c.x), P(c.y)); ctx.stroke() })
+  ctx.restore()
   idx.clusters.forEach((cl) => {
-    const x = P(cl.c.x), y = P(cl.c.y), s = 6
+    const x = P(cl.c.x), y = P(cl.c.y), on = probed.has(cl.id), s = on ? 11 : 7
     ctx.beginPath(); ctx.moveTo(x, y - s); ctx.lineTo(x + s, y); ctx.lineTo(x, y + s); ctx.lineTo(x - s, y); ctx.closePath()
     ctx.fillStyle = CLUSTER_COLORS[cl.id]; ctx.fill()
-    ctx.strokeStyle = probed.has(cl.id) ? INK : MUTED; ctx.lineWidth = probed.has(cl.id) ? 1.6 : 0.8; ctx.stroke()
-    ctx.fillStyle = INK; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.fillText(String(cl.id), x + 8, y - 6)
+    ctx.lineJoin = "round"
+    if (on) { ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke() }
+    else { ctx.strokeStyle = MUTED; ctx.lineWidth = 0.8; ctx.stroke() }
+    const label = on ? `${tr("cluster", "кластер")} ${cl.id}` : String(cl.id)
+    ctx.font = on ? '600 12px "IBM Plex Mono", monospace' : '11px "IBM Plex Mono", monospace'
+    const tw = ctx.measureText(label).width, bx = x + s + 4, by = y - s - 4
+    if (on) { ctx.fillStyle = CLUSTER_COLORS[cl.id]; ctx.beginPath(); ctx.roundRect(bx - 4, by - 12, tw + 8, 17, 4); ctx.fill() }
+    ctx.fillStyle = on ? (pal === PALETTES.dark ? "#0b1117" : "#ffffff") : INK; ctx.fillText(label, bx, by)
   })
   ctx.lineWidth = 1.8; ctx.strokeStyle = ACCENT
   b.results.forEach((r, i) => {
@@ -160,7 +180,7 @@ export default function Playground({ onParams, onSendReceipt }: Props) {
             </Button>
           </Group>
           <Text fz="xs" c="dimmed" mt="xs">
-            {t("Orange circles are results, the dashed ring is the range of method B, the blue dashed ball is a cut-off subtree of C, the red cross is a document the server hid.", "Помаранчеві кола — результати, штрихове кільце — діапазон методу B, синя штрихова куля — відсічене піддерево C, червоний хрестик — документ, який приховав сервер.")}
+            {t("A diamond is the centre of a cluster. The clusters chosen for the search are tinted and outlined, and a dashed line joins each of them to the query (the orange dot). Orange circles are results, the dashed ring is the range of method B, the blue dashed ball is a cut-off subtree of C, the red cross is a document the server hid.", "Ромб — центр кластера. Кластери, обрані для пошуку, підсвічені й обведені, а пунктирна лінія з'єднує кожен із них із запитом (помаранчева точка). Помаранчеві кола — результати, штрихове кільце — діапазон методу B, синя штрихова куля — відсічене піддерево C, червоний хрестик — документ, який приховав сервер.")}
           </Text>
         </Paper>
       </Grid.Col>
