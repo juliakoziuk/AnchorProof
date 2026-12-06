@@ -117,7 +117,7 @@ export default function Technology() {
           </Text>
           <Group spacing="sm">
             <Button component="a" href="#playground">{t("Try the demo", "Спробувати демо")}</Button>
-            <Button variant="default" onClick={() => navigate("/verifiable-search")}>{t("Demo on the real backend", "Демо на справжньому бекенді")}</Button>
+            <Button variant="default" onClick={() => navigate("/verifiable-search")}>{t("Search demo", "Демо пошуку")}</Button>
             <Button variant="default" component="a" href="/docs" target="_blank">Swagger API</Button>
           </Group>
         </Stack>
@@ -125,8 +125,8 @@ export default function Technology() {
       </SimpleGrid>
 
       <Section id="playground" eyebrow={t("Demo · Verifiable Search", "Демо · Verifiable Search")} title={t("Try to fool the client", "Спробуйте обманути клієнта")}
-        lede={t("A visual 2D simulation in the browser: 150 documents, 6 IVF clusters, real Merkle trees and real verification. Method B also works on the real backend: see the “Demo on the real backend” button above.",
-                "Наочна 2D-симуляція у браузері: 150 документів, 6 IVF-кластерів, справжні дерева Меркла і справжня перевірка. Метод B працює і на справжньому бекенді: кнопка «Демо на справжньому бекенді» вище.")}>
+        lede={t("A visual 2D simulation in the browser: 150 documents, 6 IVF clusters, real Merkle trees and real verification. The same method runs on live data: see the “Search demo” button above.",
+                "Наочна 2D-симуляція у браузері: 150 документів, 6 IVF-кластерів, справжні дерева Меркла і справжня перевірка. Той самий метод працює на живих даних: кнопка «Демо пошуку» вище.")}>
         <Playground onParams={onParams} onSendReceipt={sendToVerifier} />
       </Section>
 

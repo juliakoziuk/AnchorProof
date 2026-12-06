@@ -87,7 +87,7 @@ export default function VerifySection({ text, onText }: { text: string; onText: 
       onText(json)
       run(json)
     } catch (e: any) {
-      setError(t(`The search backend is unavailable: ${e.message}`, `Бекенд пошуку недоступний: ${e.message}`))
+      setError(t("The search service is temporarily unavailable. Please try again in a minute.", "Сервіс пошуку тимчасово недоступний. Спробуйте ще раз за хвилину."))
     }
   }
 
