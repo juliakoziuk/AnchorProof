@@ -1,0 +1,6 @@
+audio/
+audio_*/
+out/
+texts.json
+durations*.json
+timeline.json
