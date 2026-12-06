@@ -50,8 +50,8 @@ export function receiptHtml(item: AnchorItem, verifyUrl: string): string {
     ${row(tr("Document", "Документ"), item.label || tr("untitled", "без назви"))}
     ${row(tr("Recorded on", "Дата фіксації"), when)}
     ${row(tr("Receipt number", "Номер квитанції"), item.id, true)}
-    ${row(tr("File fingerprint (SHA-256)", "Цифровий відбиток файлу (SHA-256)"), r.sha256, true)}
-    ${row(tr("Batch (epoch)", "Партія (епоха)"), String(r.epoch))}
+    ${row(tr("File fingerprint", "Цифровий відбиток файлу"), r.sha256, true)}
+    ${row(tr("Batch number", "Номер партії"), String(r.epoch))}
     ${row(tr("Registry", "Реєстр"), networkLabel(r.network))}
     ${r.contract ? row(tr("Contract", "Контракт"), r.contract, true) : ""}
     ${row(tr("Transaction number", "Номер транзакції"), r.txHash, true)}

@@ -13,9 +13,9 @@ interface Outcome { ok: boolean; title: string; steps: StepItem[] }
 async function checkDocument(r: DocumentReceipt): Promise<Outcome> {
   const steps: StepItem[] = []
   const leafOk = hashLeaf(r.sha256).toLowerCase() === String(r.leaf).toLowerCase()
-  steps.push({ label: tr("The receipt leaf matches the document SHA-256", "Лист квитанції відповідає SHA-256 документа"), status: leafOk ? "ok" : "fail", detail: r.leafRule })
+  steps.push({ label: tr("The receipt record matches the document fingerprint", "Запис у квитанції відповідає відбитку документа"), status: leafOk ? "ok" : "fail", detail: r.leafRule })
   const proofOk = leafOk && verifyInclusionProof(r.leaf, r.siblings, r.batchRoot)
-  steps.push({ label: tr("The document is part of the epoch batch", "Документ входить у батч епохи"), status: proofOk ? "ok" : "fail", detail: tr(`epoch ${r.epoch}, ${r.siblings.length} proof hashes`, `епоха ${r.epoch}, ${r.siblings.length} хешів доказу`) })
+  steps.push({ label: tr("The document is part of the recorded batch", "Документ входить до зафіксованої партії"), status: proofOk ? "ok" : "fail", detail: tr(`batch ${r.epoch}, ${r.siblings.length} proof hashes`, `партія ${r.epoch}, ${r.siblings.length} хешів доказу`) })
   try {
     const anchor = await accountApi.chainRoot(r.epoch, r.network)
     const same = anchor.root.toLowerCase() === r.batchRoot.toLowerCase()
@@ -28,7 +28,7 @@ async function checkDocument(r: DocumentReceipt): Promise<Outcome> {
     })
   }
   const ok = steps.every((s) => s.status === "ok")
-  return { ok, title: ok ? tr(`Document confirmed: it existed no later than epoch ${r.epoch}`, `Документ підтверджено: існував не пізніше епохи ${r.epoch}`) : tr("Receipt rejected", "Квитанцію відхилено"), steps }
+  return { ok, title: ok ? tr(`Document confirmed: it existed no later than batch ${r.epoch}`, `Документ підтверджено: існував не пізніше партії ${r.epoch}`) : tr("Receipt rejected", "Квитанцію відхилено"), steps }
 }
 
 /** Real search responses from backend/src/verifiable-search (ivf-ring-v2), checked by the SDK. */

@@ -131,8 +131,8 @@ export default function Technology() {
       </Section>
 
       <Section id="anchor" eyebrow="Anchor API" title={t("Record a document", "Зафіксуйте документ")}
-        lede={t("The file never leaves the browser: only the SHA-256 goes to the server. The hash joins a batch, and once the epoch closes you get a receipt with a Merkle proof.",
-                "Файл не покидає браузер: на сервер іде лише SHA-256. Хеш потрапляє в батч, після закриття епохи ви отримуєте квитанцію з доказом Меркла.")}>
+        lede={t("The file never leaves the browser: only its digital fingerprint goes to the server. The fingerprint joins a batch, and within about a minute you get a receipt with a proof.",
+                "Файл не покидає браузер: на сервер іде лише цифровий відбиток. Відбиток потрапляє в партію, і приблизно за хвилину ви отримуєте квитанцію з доказом.")}>
         {userId ? (
           <Stack spacing="lg">
             <DocumentsTab onUsageChange={() => undefined} />

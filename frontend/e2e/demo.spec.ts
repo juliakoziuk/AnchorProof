@@ -129,10 +129,10 @@ test("AnchorProof: повний прохід по продукту", async ({ pa
       { name: "договір-17.pdf", mimeType: "application/pdf", buffer: Buffer.from("Договір №17, редакція 3") },
       { name: "dataset-v2.csv", mimeType: "text/csv", buffer: Buffer.from("id,text\n1,hello\n") },
     ])
-    await expect(page.getByText("В батчі").first()).toBeVisible()
-    await shot(page, "Документи в батчі", "Файли не покидають браузер, на сервер іде лише SHA-256.")
+    await expect(page.getByText("Фіксується").first()).toBeVisible()
+    await shot(page, "Документи в батчі", "Файли не покидають браузер, на сервер іде лише цифровий відбиток.")
     await page.getByRole("button", { name: "Закрити зараз (тест)" }).click()
-    await expect(page.getByText(/^Епоха \d+/).first()).toBeVisible()
+    await expect(page.getByText("Зафіксовано", { exact: true }).first()).toBeVisible()
     await page.getByRole("button", { name: "Перевірити" }).first().click()
     await expect(page.getByText(/Партію зафіксовано в реєстрі/).first()).toBeVisible()
     await shot(page, "Документи заанкорено і перевірено", "Доказ Меркла і корінь епохи перевірено в браузері.")

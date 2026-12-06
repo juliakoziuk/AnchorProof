@@ -81,7 +81,7 @@ export default function DocumentsTab({ onUsageChange }: { onUsageChange: () => v
           <IconFileUpload size="2.2rem" stroke={1.4} />
           <Stack spacing={2}>
             <Text fw={500}>{t("Drag files here or click to choose", "Перетягніть файли або натисніть, щоб обрати")}</Text>
-            <Text fz="sm" c="dimmed">{t("The file never leaves the browser: only its SHA-256 goes to the server.", "Файл не покидає браузер: на сервер іде лише його SHA-256.")}</Text>
+            <Text fz="sm" c="dimmed">{t("The file never leaves the browser: only its digital fingerprint goes to the server.", "Файл не покидає браузер: на сервер іде лише його цифровий відбиток.")}</Text>
           </Stack>
         </Group>
       </Dropzone>
@@ -89,8 +89,10 @@ export default function DocumentsTab({ onUsageChange }: { onUsageChange: () => v
       {pending > 0 && (
         <Alert color="orange" icon={<Loader size="xs" />}>
           <Group position="apart">
-            <Text fz="sm">{t(`${pending} document(s) are waiting for the epoch to close. It closes automatically every minute.`, `${pending} документ(и) чекають закриття епохи. Епоха закривається автоматично щохвилини.`)}</Text>
-            <Button size="xs" variant="light" loading={closing} onClick={closeEpoch}>{t("Close now (test)", "Закрити зараз (тест)")}</Button>
+            <Text fz="sm">{t(`${pending} document(s) are being recorded. This takes about a minute.`, `${pending} документ(и) фіксуються в реєстрі. Це займає близько хвилини.`)}</Text>
+            {import.meta.env.DEV && (
+              <Button size="xs" variant="light" loading={closing} onClick={closeEpoch}>{t("Close now (test)", "Закрити зараз (тест)")}</Button>
+            )}
           </Group>
         </Alert>
       )}
@@ -104,7 +106,7 @@ export default function DocumentsTab({ onUsageChange }: { onUsageChange: () => v
           <ScrollArea>
             <Table verticalSpacing="sm" highlightOnHover miw={760}>
               <thead>
-                <tr><th>{t("Document", "Документ")}</th><th>SHA-256</th><th>{t("Status", "Статус")}</th><th>{t("Added", "Додано")}</th><th /></tr>
+                <tr><th>{t("Document", "Документ")}</th><th>{t("Fingerprint", "Відбиток")}</th><th>{t("Status", "Статус")}</th><th>{t("Added", "Додано")}</th><th /></tr>
               </thead>
               <tbody>
                 {items.map((item) => (
@@ -119,8 +121,8 @@ export default function DocumentsTab({ onUsageChange }: { onUsageChange: () => v
                     <td><Code>{item.sha256.slice(0, 16)}…</Code></td>
                     <td>
                       {item.status === "anchored"
-                        ? <Badge color="green">{t("Epoch", "Епоха")} {item.receipt?.epoch}</Badge>
-                        : <Badge color="orange">{t("In batch", "В батчі")}</Badge>}
+                        ? <Badge color="green">{t("Recorded", "Зафіксовано")}</Badge>
+                        : <Badge color="orange">{t("Recording", "Фіксується")}</Badge>}
                     </td>
                     <td><Text fz="sm">{formatDateTime(item.createdAt)}</Text></td>
                     <td>
