@@ -11,10 +11,11 @@ export interface Anchor {
 /**
  * - `index`: versions of the verifiable-search index; clients require the latest.
  * - `documents`: Anchor API epochs (batches of document hashes).
+ * - `collection:<id>`: the index of one user's own documents (one stream per user).
  * Each stream corresponds to its own MerkleAnchor.sol deployment, so a
  * document epoch never counts as a newer index version.
  */
-export type AnchorStream = 'index' | 'documents';
+export type AnchorStream = string;
 
 /**
  * MOCK anchoring service — stands in for contracts/MerkleAnchor.sol until
@@ -26,13 +27,19 @@ export type AnchorStream = 'index' | 'documents';
  */
 @Injectable()
 export class AnchoringService {
-  private readonly streams: Record<AnchorStream, { anchors: Map<number, Anchor>; latest: number }> = {
-    index: { anchors: new Map(), latest: 0 },
-    documents: { anchors: new Map(), latest: 0 },
-  };
+  private readonly streams = new Map<AnchorStream, { anchors: Map<number, Anchor>; latest: number }>();
+
+  private stream(name: AnchorStream) {
+    let s = this.streams.get(name);
+    if (!s) {
+      s = { anchors: new Map(), latest: 0 };
+      this.streams.set(name, s);
+    }
+    return s;
+  }
 
   anchorRoot(root: string, stream: AnchorStream = 'index'): Anchor {
-    const s = this.streams[stream];
+    const s = this.stream(stream);
     s.latest += 1;
     const anchor: Anchor = {
       version: s.latest,
@@ -46,7 +53,7 @@ export class AnchoringService {
 
   /** Loads previously anchored roots (e.g. from the database) and continues numbering after them. */
   restore(stream: AnchorStream, anchors: Anchor[]): void {
-    const s = this.streams[stream];
+    const s = this.stream(stream);
     for (const a of anchors) {
       s.anchors.set(a.version, a);
       s.latest = Math.max(s.latest, a.version);
@@ -54,11 +61,11 @@ export class AnchoringService {
   }
 
   getRoot(version: number, stream: AnchorStream = 'index'): Anchor | undefined {
-    return this.streams[stream].anchors.get(version);
+    return this.stream(stream).anchors.get(version);
   }
 
   getLatest(stream: AnchorStream = 'index'): Anchor | undefined {
-    const s = this.streams[stream];
+    const s = this.stream(stream);
     return s.anchors.get(s.latest);
   }
 }

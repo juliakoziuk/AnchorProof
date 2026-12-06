@@ -9,7 +9,7 @@ export {
 } from './merkle';
 export type { RangeNode, MerkleBuildResult } from './merkle';
 export { vectorLeafHash, centroidLeafHash, euclideanDistance } from './leaves';
-export { embedDemoText } from './embed';
+export { embedDemoText, embedKeywordText, KEYWORD_EMBEDDING_DIM } from './embed';
 export type {
   ProofBundle,
   CentroidEntry,

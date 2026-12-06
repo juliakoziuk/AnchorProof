@@ -22,17 +22,22 @@ export class InMemoryChainReader implements ChainReader {
  * itself does not change, only where the root comes from.
  */
 export class BackendMockChainReader implements ChainReader {
-  constructor(private baseUrl: string) {}
+  /** `scope` selects another registry stream, e.g. `collections/<id>` for a user's own documents. */
+  constructor(private baseUrl: string, private scope = '') {}
+
+  private path(tail: string) {
+    return `${this.baseUrl}/verifiable-search/${this.scope ? this.scope + '/' : ''}${tail}`;
+  }
 
   async getRoot(version: number) {
-    const res = await fetch(`${this.baseUrl}/verifiable-search/root/${version}`);
+    const res = await fetch(this.path(`root/${version}`));
     if (!res.ok) return null;
     const anchor = await res.json();
     return { root: anchor.root, timestamp: anchor.timestamp };
   }
 
   async getLatestVersion() {
-    const res = await fetch(`${this.baseUrl}/verifiable-search/latest`);
+    const res = await fetch(this.path('latest'));
     if (!res.ok) return null;
     const anchor = await res.json();
     return typeof anchor.version === 'number' ? anchor.version : null;
