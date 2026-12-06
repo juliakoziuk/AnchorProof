@@ -1,6 +1,6 @@
 audio/
 audio_*/
 out/
-texts.json
+texts*.json
 durations*.json
-timeline.json
+timeline*.json

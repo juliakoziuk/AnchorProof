@@ -8,10 +8,11 @@ import imageio_ffmpeg
 HERE = os.path.dirname(os.path.abspath(__file__))
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 offset = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+SUFFIX = os.environ.get("DEMO_NAME", "")
 
-tl = json.load(open(os.path.join(HERE, "timeline.json"), encoding="utf-8"))
+tl = json.load(open(os.path.join(HERE, f"timeline{SUFFIX}.json"), encoding="utf-8"))
 items = tl["items"]
-out = os.path.join(HERE, "out", "AnchorProof_demo_ozvuchka.mp4")
+out = os.path.join(HERE, "out", f"AnchorProof_demo_ozvuchka{SUFFIX}.mp4")
 
 cmd = [FF, "-y", "-i", tl["video"]]
 for it in items:

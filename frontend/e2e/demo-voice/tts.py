@@ -15,6 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VOICE = os.environ.get("DEMO_VOICE", "uk-UA-PolinaNeural")
 RATE = os.environ.get("DEMO_RATE", "-4%")
 FF = imageio_ffmpeg.get_ffmpeg_exe()
+SUFFIX = os.environ.get("DEMO_NAME", "")  # "" = the method demo, "mydocs" = the own-documents demo
 
 
 def duration_ms(path):
@@ -25,7 +26,7 @@ def duration_ms(path):
 
 
 async def main():
-    items = json.load(open(os.path.join(HERE, "texts.json"), encoding="utf-8"))
+    items = json.load(open(os.path.join(HERE, f"texts{SUFFIX}.json"), encoding="utf-8"))
     os.makedirs(os.path.join(HERE, "audio"), exist_ok=True)
     durations = {}
     dpath = os.path.join(HERE, "durations.json")

@@ -6,7 +6,7 @@ import { defineConfig } from "@playwright/test"
  */
 export default defineConfig({
   testDir: "e2e",
-  testMatch: "demo-voice.spec.ts",
+  testMatch: /demo-voice.*\.spec\.ts$/,
   timeout: 25 * 60_000,
   workers: 1,
   reporter: [["list"]],
